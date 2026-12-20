@@ -1,4 +1,4 @@
-teacher_model: experiments/yolo11_spot_bifpn/weights/best.pt
+teacher_model: initial/experiments/yolo11_spot_bifpn/weights/best.pt
 student_model: src/yolo11n.pt
 base_data: configs/dataset.yaml
 distill_data: datasets/bearing_defect_distill/data.yaml

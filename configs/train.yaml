@@ -5,7 +5,7 @@ imgsz: 640
 batch: 16
 device: 0
 project: experiments
-name: yolo11_spot_bifpn
+name: yolo11_neu_reference
 workers: 0
 
 # 数据增强与候选区域引导
@@ -41,3 +41,4 @@ claims:
   research_route: B
   bifpn_implemented: false
   target_effective_sparsity: 29.5
+

@@ -1,18 +1,10 @@
 # 文档索引
 
-本目录文档按“自动产物 + 写作模板”组织。
+## 当前中期分支
 
-## 自动产物
+- midterm_execution_plan.md：系统边界、小型轴承对象、两项软著真实开发拆分、数据实验顺序和中期验收计划。
+- references_and_datasets.md：候选数据集与文献调研记录。
 
-- `experiment_report.md`：由 `python3 scripts/cli.py report` 自动生成。
+## 历史预研
 
-## 写作模板
-
-- `thesis_experiment_section_template.md`：论文实验章节模板（路线 B 口径）。
-- `defense_full_deck_template.md`：答辩整套页模板（单文件）。
-
-## 使用建议
-
-1. 先跑完整实验链路并生成最新 `experiment_report.md`。
-2. 再将报告中的关键数字填入模板，避免手动抄写错误。
-3. 若配置结构调整，先更新 README 与本索引，再更新模板内容。
+NEU-DET 实验报告和旧答辩/论文草稿归档在 initial/docs/，不作为当前小型轴承主线的阶段成果。

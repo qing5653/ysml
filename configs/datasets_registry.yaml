@@ -1,8 +1,8 @@
 datasets:
-  neu_det:
-    path: data/fa031-main/NEU-DET
+  neu_det_reference:
+    path: initial/data/fa031-main/NEU-DET
     task: detect
-    notes: fa031-main 内的 NEU-DET 已含 train/valid 与 yolo 标签，可直接用于检测训练。
+    notes: NEU-DET is archived preliminary research data, not the small-bearing main benchmark.
     required:
       - train/images
       - train/labels

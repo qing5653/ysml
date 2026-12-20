@@ -1,5 +1,5 @@
 source:
-  root: data/fa031-main/NEU-DET
+  root: initial/data/fa031-main/NEU-DET
   train_images: train/images
   train_labels: train/labels
   val_images: valid/images

@@ -1,138 +1,42 @@
-# ysml
+# 基于深度学习的工业轴承表面缺陷检测系统
 
-工业轴承缺陷检测工程（YOLO11），包含数据准备、训练评估、蒸馏剪枝、报告生成与 PyQt5 可视化系统。
+## 当前研究对象
 
-## 项目目标
+项目研究对象是轴承表面视觉缺陷检测。中期后的自采数据和算法验证聚焦于团队现有、外形尺寸约为数立方厘米的轴承。开始采集前需用卡尺记录外径 D、内径 d、宽度 B、轴承型号和样本数量，并选定同一型号或尺寸相近的一组作为主实验对象。拍摄视角也要固定，当前系统不宣称一次图像覆盖轴承全部圆周表面。
 
-- 可复现实验链路：数据 -> 训练 -> 评估 -> 报告
-- 轻量化验证链路：蒸馏 -> 剪枝 -> 稀疏率与性能证据
-- 可演示系统：实时检测 + 批处理检测 + FPS 反馈
+系统范围包括成像与固定光照、图像/视频输入、预处理、目标检测、结果复核与保存、任务和数据管理以及报告输出。相机、照明和定位夹具属于系统输入端，PyQt5 界面只是应用端。现有工程已具备算法实验入口和界面原型，尚不能据此称完整系统或两项软著软件已经实现。
 
-## 当前目录（核心）
+## 当前分支的事实状态
 
-```text
-configs/                     # 全部配置入口
-scripts/
-  cli.py                     # 统一命令入口
-  app.py                     # GUI 启动入口（含 Qt/字体运行时修复）
-  ops/
-    common.py                # 公共工具与共享路径解析
-    data.py                  # 数据检查与增强构建
-    model.py                 # 训练/验证/推理/导出/FPS基准
-    compress.py              # 蒸馏与剪枝
-    report.py                # 实验报告生成
-    system.py                # doctor/clean 维护命令
-  ui/window.py               # PyQt5 主窗口
-src/yolo11_project/
-  spot_guided.py             # Spot-Guided 候选区域增强
-docs/
-  README.md                  # 文档索引
-  experiment_report.md       # 自动生成实验报告
-  thesis_experiment_section_template.md
-  defense_full_deck_template.md
-assets/fonts/
-  NotoSansCJKsc-Regular.otf  # 内置中文字体（避免方块字）
-tests/                       # 配置与结构基础测试
-```
+- 当前分支名为 midterm。
+- ysml 中的 YOLO11 训练、验证、推理、Spot-Guided、蒸馏、剪枝和 PyQt5 界面主要来自 NEU-DET 预研。
+- Dataset/2 是公开候选数据，需确认类别、图像来源关系并重新划分后，才可用于阶段算法和软件功能测试。
+- Dataset/1 当前没有检测标注，适合作为后续补标资源。
+- Dataset/3 的对象和类别含义待核实，不能仅凭文件夹名称并入轴承主实验。
+- 自制小型轴承图像集按团队安排在中期答辩后采集。
+- 两项软件著作权申请材料已经存在，但当前仓库没有足以证明两套申报软件已完成的实现。后续以真实代码、运行流程、测试记录和用户文档为交付标准，不把申请表或界面草图表述为已完成软件。
 
-## 环境准备
+## 中期需要完成的工作
 
-1. Python 3.10+（建议与当前工程一致）
-2. 安装依赖：
+先确定小型轴承实物规格、目标表面和单次检测视角，再建立一个完整的应用闭环。闭环需要能够导入公开候选图像或读取摄像头，运行检测，查看和修改结果，保存项目、任务、原图、检测框、模型版本和日志，并导出可读报告。
 
-```bash
-pip install -r requirements.txt
-```
+两项软件可共用检测引擎和数据库，但必须有可区分的业务入口。
 
-3. 运行诊断：
+1. 轴承多源缺陷实时检测与数据管理软件，重点是用户登录、摄像头/视频监控、实时检测结果展示、处理状态和历史结果查询。
+2. 工业轴承表面瑕疵自动识别视觉检测系统，重点是项目与任务管理、图像批量导入、检测参数设置、缺陷结果编辑、统计分析、用户权限、日志和报告导出。
 
-```bash
-python3 scripts/cli.py doctor
-```
+每个功能都要能够真实运行并有测试记录。若申请材料中的功能或版本与最终实现不符，应先与指导教师和代理机构核对办理状态与补充/更正方式。不得通过补做材料伪装成过去已开发。
 
-## 统一命令
+## 系统启动方式
 
-所有流程统一使用：
+安装 requirements.txt 后，可运行：
 
-```bash
-python3 scripts/cli.py <command>
-```
+- python scripts/cli.py doctor
+- python scripts/cli.py check
+- python scripts/app.py
 
-支持命令：
+当前命令和界面仍以旧 YOLO11 实验链路为基础。新轴承主实验需使用审核后的数据划分和单独配置。详见 docs/midterm_execution_plan.md。
 
-- `doctor`：环境与关键配置自检（依赖、数据配置、字体文件）
-- `check`：数据集结构与标签质量检查
-- `prepare`：构建增强数据集
-- `train`：训练基线模型
-- `val`：验证模型指标
-- `predict`：批量推理并保存可视化结果
-- `benchmark`：离线 FPS 基准测试
-- `report`：生成实验报告 `docs/experiment_report.md`
-- `export`：导出 ONNX
-- `distill`：蒸馏训练
-- `prune`：结构化剪枝与微调
-- `clean`：清理缓存与临时产物
+## 归档
 
-## 推荐执行顺序
-
-```bash
-python3 scripts/cli.py doctor
-python3 scripts/cli.py check
-python3 scripts/cli.py train
-python3 scripts/cli.py val
-python3 scripts/cli.py benchmark
-python3 scripts/cli.py report
-```
-
-轻量化链路：
-
-```bash
-python3 scripts/cli.py distill
-python3 scripts/cli.py prune
-python3 scripts/cli.py report
-```
-
-## GUI 使用
-
-启动：
-
-```bash
-python3 scripts/app.py
-```
-
-功能：
-
-- 摄像头实时检测
-- 文件夹批处理检测
-- 实时 FPS 与目标提示（25 FPS）
-- Spot-Guided 推理开关
-
-说明：项目已内置中文字体，容器环境下无需额外安装系统中文字体即可正常显示中文 UI。
-
-## 关键配置文件
-
-- `configs/train.yaml`：训练主配置、预测配置、benchmark 配置、research claims
-- `configs/prepare.yaml`：增强与 Spot-Guided 参数
-- `configs/distill.yaml`：蒸馏配置（复用数据、热启动、Comet 开关）
-- `configs/prune.yaml`：剪枝与微调配置（稀疏率证据输出、热启动、标签去重）
-- `configs/dataset.yaml`：当前激活数据集
-- `configs/datasets_registry.yaml`：可用数据集登记
-
-## 输出产物约定
-
-- 训练产物：`experiments/<run_name>/weights/best.pt`
-- 推理图像：`experiments/predict/`
-- FPS 基准：`experiments/benchmark/fps.csv`
-- 剪枝证据：`experiments/benchmark/prune_stats.json`
-- 实验报告：`docs/experiment_report.md`
-
-## 维护约定
-
-- 尽量通过 `scripts/ops/common.py` 复用通用逻辑，避免跨模块重复实现。
-- 保持命令入口单一（`scripts/cli.py`），减少“孤立脚本”。
-- 报告优先引用自动生成证据（CSV/JSON）而非手填数据。
-- 运行结束建议执行：
-
-```bash
-python3 scripts/cli.py clean
-```
+前期 NEU-DET 数据、旧蒸馏样本、旧实验输出、旧剪枝权重和历史写作材料已移动到 initial/。归档材料可以追溯预研，不作为当前小型轴承主线的结果。数据集调研目录和 Dataset 原始文件未移入归档。

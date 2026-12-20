@@ -1,4 +1,4 @@
-input_model: experiments/yolo11_student_distill/weights/best.pt
+input_model: initial/experiments/yolo11_student_distill/weights/best.pt
 output_model: models/weights/yolo11_student_pruned.pt
 channel_prune_ratio: 0.3
 stats_output: experiments/benchmark/prune_stats.json
